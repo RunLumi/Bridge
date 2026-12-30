@@ -8,7 +8,7 @@ body:
         **Public on GitHub, including your profile and title.** Submit one real session per issue. Use the activity name as the title.
         If a small group could be identified or public reporting lacks permission, keep the entire report local.
         Never post names, locations, exact dates, raw work, individual rows, links to records, incident details, photos or files.
-        [Host instructions and counting guide](https://streamentry.github.io/Bridge/pilot/)
+        [Host instructions and counting guide](https://runlumi.github.io/Bridge/pilot/)
   - type: checkboxes
     id: consent
     attributes:

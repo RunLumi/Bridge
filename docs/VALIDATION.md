@@ -80,7 +80,7 @@ Use the [pilot guide](../src/content/playbook/run-a-pilot.md) to run two session
 
 ### First milestone for the AI-reviewed pilot
 
-[Host a 15-minute trial](https://streamentry.github.io/Bridge/pilot/) with about five willing adults. Use the separate [learner task](https://streamentry.github.io/Bridge/pilot/task/) or its paper copy. Record prior exposure, hints, missing observations, repeat participation and whether a local facilitator led independently. The direct task tests finding and repairing an unsupported claim. Test navigation from the homepage separately. This short exercise alone cannot establish learning gains, long-term use, general AI proficiency or the quality of a live model.
+[Host a 15-minute trial](https://runlumi.github.io/Bridge/pilot/) with about five willing adults. Use the separate [learner task](https://runlumi.github.io/Bridge/pilot/task/) or its paper copy. Record prior exposure, hints, missing observations, repeat participation and whether a local facilitator led independently. The direct task tests finding and repairing an unsupported claim. Test navigation from the homepage separately. This short exercise alone cannot establish learning gains, long-term use, general AI proficiency or the quality of a live model.
 
 Apply the [predefined rule](../src/content/playbook/run-a-pilot.md) to each real trial separately. Keep failures in the record. Do not pool results or discard a weak session.
 
@@ -97,7 +97,7 @@ For the first usability milestone, require two separately evidenced trials meeti
 
 ### Trial evidence
 
-Use the [local observation sheet](../public/downloads/bridge-pilot-observation.md). Only with separate permission and safe aggregation, use the [public report form](https://github.com/streamentry/Bridge/issues/new?template=pilot-report.yml). Check that reports describe distinct real sessions before recording them. Never attach local sheets or publish private correspondence.
+Use the [local observation sheet](../public/downloads/bridge-pilot-observation.md). Only with separate permission and safe aggregation, use the [public report form](https://github.com/RunLumi/Bridge/issues/new?template=pilot-report.yml). Check that reports describe distinct real sessions before recording them. Never attach local sheets or publish private correspondence.
 
 | Trial | Source, broad setting and version | N | C | V | T | Blocker, main friction and change | Decision |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -142,7 +142,7 @@ These checks require an actual deployment and cannot be established by inspectin
 - [ ] The published revision identifies itself as **v0.1.3 AI-reviewed pilot**, with human review and community validation pending; its offline ZIP agrees.
 - [ ] An unknown URL returns HTTP 404 rather than a successful response with an error message.
 - [ ] CSS, image, Markdown, PDF, RSS, sitemap, and robots URLs work at the production base path.
-- [ ] The host serves the intended `robots.txt`. On a GitHub Pages project subpath, crawlers read robots rules at the origin root; a file under `/Bridge/robots.txt` cannot set policy for `streamentry.github.io`. Arrange origin-level rules separately if that policy matters, or use a dedicated domain.
+- [ ] The host serves the intended `robots.txt`. On a GitHub Pages project subpath, crawlers read robots rules at the origin root; a file under `/Bridge/robots.txt` cannot set policy for `runlumi.github.io`. Arrange origin-level rules separately if that policy matters, or use a dedicated domain.
 - [ ] The host's access logging and retention behavior agree with the privacy notice. Bridge itself has no analytics, but the host can process request data.
 - [ ] JSON-LD is tested with an external validator; valid structured data does not promise a rich result or an AI citation.
 

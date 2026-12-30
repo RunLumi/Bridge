@@ -23,7 +23,7 @@ jobs:
       matrix:
         include:
           - name: github-pages
-            site: https://streamentry.github.io/Bridge/
+            site: https://runlumi.github.io/Bridge/
           - name: custom-domain
             site: https://example.test/
           - name: nested-path
@@ -86,7 +86,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SITE_URL: https://streamentry.github.io/Bridge/
+      SITE_URL: https://runlumi.github.io/Bridge/
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

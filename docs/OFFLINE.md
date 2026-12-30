@@ -4,7 +4,7 @@ The offline kit makes the teaching site portable to a workshop computer with a b
 
 ## For a workshop host
 
-1. Download the [current kit](https://streamentry.github.io/Bridge/downloads/bridge-offline-kit.zip) before the session. The [versioned snapshots](../releases/README.md) predate Book swap v1.
+1. Download the [current kit](https://runlumi.github.io/Bridge/downloads/bridge-offline-kit.zip) before the session. The [versioned snapshots](../releases/README.md) predate Book swap v1.
 2. Extract the entire archive. Do not open a page inside an archive preview.
 3. Open `index.html` inside the extracted `bridge-offline` folder in a web browser.
 4. Follow the saved navigation to the curriculum, blueprints, community guides, slides, and downloads. Keep the complete folder together when copying it to another device.
@@ -49,7 +49,7 @@ import { exportOfflineKit, auditOfflineKit } from './scripts/offline-export.mjs'
 const result = exportOfflineKit({
   sourceDirectory: 'dist',
   outputDirectory: 'offline',
-  sourceSite: 'https://streamentry.github.io/Bridge/',
+  sourceSite: 'https://runlumi.github.io/Bridge/',
 });
 const check = auditOfflineKit('offline');
 if (check.errors.length) throw new Error(check.errors.join('\n'));
