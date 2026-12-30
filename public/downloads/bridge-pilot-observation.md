@@ -87,10 +87,10 @@ Human editorial review completed separately? ______
 
 Permission for sharing safe aggregates, separate from observation? ______
 
-Keep this sheet local. Only if safe and approved, manually enter group totals in the public host report at https://streamentry.github.io/Bridge/pilot/#report. Never post this sheet.
+Keep this sheet local. Only if safe and approved, manually enter group totals in the public host report at https://runlumi.github.io/Bridge/pilot/#report. Never post this sheet.
 
 ## Reuse
 
 Bridge contributors · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
 
-Source: https://github.com/streamentry/Bridge
+Source: https://github.com/RunLumi/Bridge

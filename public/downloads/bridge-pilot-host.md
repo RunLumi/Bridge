@@ -31,8 +31,8 @@ V and T can overlap. Each must reach 80% of N, rounded up. For five starters, ea
 
 Ask where people got stuck. Fix the biggest obstacle before the next group tries. Share only approved, non-identifying totals and barriers. Keep individual notes local and destroy them as agreed.
 
-Learner page https://streamentry.github.io/Bridge/pilot/task/
+Learner page https://runlumi.github.io/Bridge/pilot/task/
 
-Host tools and reporting https://streamentry.github.io/Bridge/pilot/
+Host tools and reporting https://runlumi.github.io/Bridge/pilot/
 
 AI-reviewed pilot. Human review and community validation pending.

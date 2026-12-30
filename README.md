@@ -4,7 +4,7 @@
 
 No learner accounts. No application analytics. No hosted prompts or personal records. All essential content is static HTML and works without JavaScript.
 
-**[Open Bridge](https://streamentry.github.io/Bridge/)** · **[Host a 15-minute trial](https://streamentry.github.io/Bridge/pilot/)** · [Learner task](https://streamentry.github.io/Bridge/pilot/task/) · [Current offline kit](https://streamentry.github.io/Bridge/downloads/bridge-offline-kit.zip)
+**[Open Bridge](https://runlumi.github.io/Bridge/)** · **[Host a 15-minute trial](https://runlumi.github.io/Bridge/pilot/)** · [Learner task](https://runlumi.github.io/Bridge/pilot/task/) · [Current offline kit](https://runlumi.github.io/Bridge/downloads/bridge-offline-kit.zip)
 
 The first usability milestone is [two real groups testing Bridge](docs/VALIDATION.md#first-milestone-for-the-ai-reviewed-pilot). Both trials are pending. With about five volunteers, try the fictional book swap on paper or a phone. Count checked results, verification and timing locally. Share only approved, non-identifying totals.
 
@@ -31,22 +31,22 @@ Read [the latest technical verification](docs/VERIFICATION-0.1.3.md), [initial v
 
 ## Use the complete kit without installing anything
 
-Download the [current AI-reviewed offline pilot kit](https://streamentry.github.io/Bridge/downloads/bridge-offline-kit.zip), extract the entire ZIP, and open **`bridge-offline/index.html`** in a browser. Keep the complete folder together when sharing it. All lessons, blueprints, community guides, workshop slides, editable templates, PDFs, and recorded model checks are included. External sources are marked online and still need internet.
+Download the [current AI-reviewed offline pilot kit](https://runlumi.github.io/Bridge/downloads/bridge-offline-kit.zip), extract the entire ZIP, and open **`bridge-offline/index.html`** in a browser. Keep the complete folder together when sharing it. All lessons, blueprints, community guides, workshop slides, editable templates, PDFs, and recorded model checks are included. External sources are marked online and still need internet.
 
-No Node installation, local server, JavaScript, model account, or internet connection is needed to read the extracted kit. Select prompt text to copy it; use the browser's Print command. Some mobile file viewers restrict local HTML navigation; the PDFs and Markdown files provide an alternative. The kit preserves pending human-review and community-validation labels; it does not establish that a local pilot happened. See [offline instructions and integrity checks](docs/OFFLINE.md) and the [current checksum](https://streamentry.github.io/Bridge/downloads/bridge-offline-kit.zip.sha256). The [original v0.1.3 snapshot](releases/bridge-offline-kit-v0.1.3.zip) and [its checksum](releases/bridge-offline-kit-v0.1.3.zip.sha256) predate the trial materials.
+No Node installation, local server, JavaScript, model account, or internet connection is needed to read the extracted kit. Select prompt text to copy it; use the browser's Print command. Some mobile file viewers restrict local HTML navigation; the PDFs and Markdown files provide an alternative. The kit preserves pending human-review and community-validation labels; it does not establish that a local pilot happened. See [offline instructions and integrity checks](docs/OFFLINE.md) and the [current checksum](https://runlumi.github.io/Bridge/downloads/bridge-offline-kit.zip.sha256). The [original v0.1.3 snapshot](releases/bridge-offline-kit-v0.1.3.zip) and [its checksum](releases/bridge-offline-kit-v0.1.3.zip.sha256) predate the trial materials.
 
 ## Run locally
 
 Use **Node 22.23.4 or newer in the 22.x line, or Node 24+**, and npm. `.nvmrc` selects the latest Node 22 patch.
 
 ```sh
-git clone https://github.com/streamentry/Bridge.git
+git clone https://github.com/RunLumi/Bridge.git
 cd Bridge
 npm ci
 npm run dev
 ```
 
-Open **http://localhost:4321/Bridge/**. The default configuration matches the GitHub Pages address, [https://streamentry.github.io/Bridge/](https://streamentry.github.io/Bridge/). Check the [release verification record](docs/VERIFICATION-0.1.3.md) for the published revision and observed host checks.
+Open **http://localhost:4321/Bridge/**. The default configuration matches the GitHub Pages address, [https://runlumi.github.io/Bridge/](https://runlumi.github.io/Bridge/). Check the [release verification record](docs/VERIFICATION-0.1.3.md) for the published revision and observed host checks.
 
 For a different domain or path, set the full URL explicitly before each command:
 
@@ -139,14 +139,14 @@ The output is ordinary static files. No database, API keys, server runtime, or p
 ### GitHub Pages
 
 1. Follow the [AI-reviewed pilot publication checklist](docs/VALIDATION.md#authorized-ai-reviewed-pilot-publication), retaining visible pending-review labels and recorded evidence.
-2. For a new repository, select **Pages → Source → GitHub Actions** in repository settings. This is already configured for `streamentry/Bridge`.
+2. For a new repository, select **Pages → Source → GitHub Actions** in repository settings. This is already configured for `RunLumi/Bridge`.
 3. If needed, configure a repository `SITE_URL` variable for the full custom domain/path. Otherwise the workflow uses the Pages URL returned by GitHub.
 4. Merge the reviewed candidate into `main`. **Publish Bridge to GitHub Pages** runs on pushes to `main` and can also be started manually from `main`; its checks must pass before deployment.
 5. Record the deployed revision and verify HTTPS, visible pilot status, a deep lesson URL, an unknown URL's HTTP404, downloads, feed, and sitemap at the deployed host.
 
 `Verify Bridge` checks repository, custom-domain, and nested-path configurations and preserves artifacts. The separate Pages workflow publishes `main` after content, type, regression, build, and browser checks, then verifies the deployed host. Pull requests do not publish. Human review and community validation remain pending until their evidence is recorded, even after a successful deployment.
 
-A `robots.txt` under `/Bridge/` does **not** control crawling of `streamentry.github.io`: crawlers read the origin-root `/robots.txt`. Configure that root file or use a dedicated domain if the declared training-crawler preference is important. Do not treat robots rules as privacy or access control.
+A `robots.txt` under `/Bridge/` does **not** control crawling of `runlumi.github.io`: crawlers read the origin-root `/robots.txt`. Configure that root file or use a dedicated domain if the declared training-crawler preference is important. Do not treat robots rules as privacy or access control.
 
 ### Other static hosts
 
@@ -173,7 +173,7 @@ docs/                       Editorial, technical, and launch evidence
 
 ## Contribute and correct
 
-Use the [correction issue form](https://github.com/streamentry/Bridge/issues/new?template=correction.yml) for a specific wrong claim or broken step. Share only public or fictional examples. Do not post participant records, identifiable feedback, credentials, or private prompts.
+Use the [correction issue form](https://github.com/RunLumi/Bridge/issues/new?template=correction.yml) for a specific wrong claim or broken step. Share only public or fictional examples. Do not post participant records, identifiable feedback, credentials, or private prompts.
 
 Prefer an observable improvement: a beginner completes a task with less help, a draft preserves a condition it previously lost, or a community can run a session independently. Extra pages and green builds are useful inputs, not mission outcomes.
 
@@ -189,9 +189,9 @@ The original specification is preserved in [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
 
 ## Contribute, report, or govern
 
-- **Report a correction or outdated model behavior:** [Correction form](https://github.com/streamentry/Bridge/issues/new?template=correction.yml)
-- [Report one real pilot](https://github.com/streamentry/Bridge/issues/new?template=pilot-report.yml) with consented group totals only.
-- **Share a community session report (no attendee PII):** [Workshop Report form](https://github.com/streamentry/Bridge/issues/new?template=workshop-report.yml)
+- **Report a correction or outdated model behavior:** [Correction form](https://github.com/RunLumi/Bridge/issues/new?template=correction.yml)
+- [Report one real pilot](https://github.com/RunLumi/Bridge/issues/new?template=pilot-report.yml) with consented group totals only.
+- **Share a community session report (no attendee PII):** [Workshop Report form](https://github.com/RunLumi/Bridge/issues/new?template=workshop-report.yml)
 - **Governance & design:** [AGENTS.md](AGENTS.md) · [DESIGN.md](DESIGN.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
 
 ## License

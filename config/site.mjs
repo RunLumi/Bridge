@@ -1,4 +1,4 @@
-const configuredUrl = process.env.SITE_URL || 'https://streamentry.github.io/Bridge/';
+const configuredUrl = process.env.SITE_URL || 'https://runlumi.github.io/Bridge/';
 const parsed = new URL(configuredUrl);
 if (
   !['https:', 'http:'].includes(parsed.protocol) ||
@@ -21,7 +21,7 @@ export const SITE = Object.freeze({
     'Free, practical AI lessons, reusable tool blueprints, and a community playbook. Learn something useful, make it your own, and pass it on.',
   locale: 'en',
   author: 'Bridge contributors',
-  repository: 'https://github.com/streamentry/Bridge',
+  repository: 'https://github.com/RunLumi/Bridge',
   ogImage: '/og/default.png',
   version: '0.1.3',
   releaseStage: 'ai-reviewed-pilot',
