@@ -4,7 +4,7 @@
 
 No learner accounts. No application analytics. No hosted prompts or personal records. All essential content is static HTML and works without JavaScript.
 
-**[Open Bridge](https://runlumi.github.io/Bridge/)** · **[Host a 15-minute trial](https://runlumi.github.io/Bridge/pilot/)** · [Learner task](https://runlumi.github.io/Bridge/pilot/task/) · [Current offline kit](https://runlumi.github.io/Bridge/downloads/bridge-offline-kit.zip)
+**[Open Bridge](https://runlumi.app/bridge/)** · **[Host a 15-minute trial](https://runlumi.app/bridge/pilot/)** · [Learner task](https://runlumi.app/bridge/pilot/task/) · [Current offline kit](https://runlumi.app/bridge/downloads/bridge-offline-kit.zip)
 
 The first usability milestone is [two real groups testing Bridge](docs/VALIDATION.md#first-milestone-for-the-ai-reviewed-pilot). Both trials are pending. With about five volunteers, try the fictional book swap on paper or a phone. Count checked results, verification and timing locally. Share only approved, non-identifying totals.
 
@@ -25,15 +25,15 @@ The **v0.1.3 AI-reviewed pilot** contains the software and editorial scope from 
 | Sitemap, RSS, canonicals, JSON-LD, generated `llms.txt`, Markdown companions | Implemented and audited at build time |
 | Content graph, publishing regression checks, browser checks, CI | Included |
 | Human editorial review and two local pilots | Pending; never inferred from passing tests |
-| Production hosting | GitHub Pages publishes checked `main` revisions; each deployment needs live-host verification |
+| Production hosting | A Cloudflare Worker serves checked `main` revisions at runlumi.app/bridge; GitHub Pages keeps a mirror that links to it. See [Hosting](docs/HOSTING.md) |
 
 Read [the latest technical verification](docs/VERIFICATION-0.1.3.md), [initial verification](docs/VERIFICATION.md), [launch validation record](docs/VALIDATION.md), [recorded model checks](docs/MODEL_CHECKS.md), and [AI-assisted editorial review](docs/EDITORIAL_REVIEW.md) for the evidence and remaining work. The original human-before-publication requirement is superseded for this explicitly labeled pilot. Human reviews and two actual local pilots remain requirements for a human-reviewed, field-validated launch. The brief's six-month adoption and completion targets are goals, not reported results.
 
 ## Use the complete kit without installing anything
 
-Download the [current AI-reviewed offline pilot kit](https://runlumi.github.io/Bridge/downloads/bridge-offline-kit.zip), extract the entire ZIP, and open **`bridge-offline/index.html`** in a browser. Keep the complete folder together when sharing it. All lessons, blueprints, community guides, workshop slides, editable templates, PDFs, and recorded model checks are included. External sources are marked online and still need internet.
+Download the [current AI-reviewed offline pilot kit](https://runlumi.app/bridge/downloads/bridge-offline-kit.zip), extract the entire ZIP, and open **`bridge-offline/index.html`** in a browser. Keep the complete folder together when sharing it. All lessons, blueprints, community guides, workshop slides, editable templates, PDFs, and recorded model checks are included. External sources are marked online and still need internet.
 
-No Node installation, local server, JavaScript, model account, or internet connection is needed to read the extracted kit. Select prompt text to copy it; use the browser's Print command. Some mobile file viewers restrict local HTML navigation; the PDFs and Markdown files provide an alternative. The kit preserves pending human-review and community-validation labels; it does not establish that a local pilot happened. See [offline instructions and integrity checks](docs/OFFLINE.md) and the [current checksum](https://runlumi.github.io/Bridge/downloads/bridge-offline-kit.zip.sha256). The [original v0.1.3 snapshot](releases/bridge-offline-kit-v0.1.3.zip) and [its checksum](releases/bridge-offline-kit-v0.1.3.zip.sha256) predate the trial materials.
+No Node installation, local server, JavaScript, model account, or internet connection is needed to read the extracted kit. Select prompt text to copy it; use the browser's Print command. Some mobile file viewers restrict local HTML navigation; the PDFs and Markdown files provide an alternative. The kit preserves pending human-review and community-validation labels; it does not establish that a local pilot happened. See [offline instructions and integrity checks](docs/OFFLINE.md) and the [current checksum](https://runlumi.app/bridge/downloads/bridge-offline-kit.zip.sha256). The [original v0.1.3 snapshot](releases/bridge-offline-kit-v0.1.3.zip) and [its checksum](releases/bridge-offline-kit-v0.1.3.zip.sha256) predate the trial materials.
 
 ## Run locally
 
@@ -46,7 +46,7 @@ npm ci
 npm run dev
 ```
 
-Open **http://localhost:4321/Bridge/**. The default configuration matches the GitHub Pages address, [https://runlumi.github.io/Bridge/](https://runlumi.github.io/Bridge/). Check the [release verification record](docs/VERIFICATION-0.1.3.md) for the published revision and observed host checks.
+Open **http://localhost:4321/bridge/**. The default configuration matches the official address, [https://runlumi.app/bridge/](https://runlumi.app/bridge/). Check the [release verification record](docs/VERIFICATION-0.1.3.md) for the published revision and observed host checks.
 
 For a different domain or path, set the full URL explicitly before each command:
 
@@ -146,7 +146,7 @@ The output is ordinary static files. No database, API keys, server runtime, or p
 
 `Verify Bridge` checks repository, custom-domain, and nested-path configurations and preserves artifacts. The separate Pages workflow publishes `main` after content, type, regression, build, and browser checks, then verifies the deployed host. Pull requests do not publish. Human review and community validation remain pending until their evidence is recorded, even after a successful deployment.
 
-A `robots.txt` under `/Bridge/` does **not** control crawling of `runlumi.github.io`: crawlers read the origin-root `/robots.txt`. Configure that root file or use a dedicated domain if the declared training-crawler preference is important. Do not treat robots rules as privacy or access control.
+A `robots.txt` under `/bridge/` does **not** control crawling of `runlumi.app`: crawlers read the origin-root `/robots.txt`. Configure that root file or use a dedicated domain if the declared training-crawler preference is important. Do not treat robots rules as privacy or access control.
 
 ### Other static hosts
 

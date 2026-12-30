@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { parseDocument } from 'yaml';
 
-const DEFAULT_SITE = 'https://runlumi.github.io/Bridge/';
+const DEFAULT_SITE = 'https://runlumi.app/bridge/';
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
 function walk(directory) {

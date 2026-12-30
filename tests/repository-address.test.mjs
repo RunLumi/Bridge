@@ -12,7 +12,7 @@ const all = (text, pattern) => [...text.matchAll(pattern)].map((match) => match[
 const config = read('config/site.mjs');
 const repository = /repository: '([^']+)'/.exec(config)[1];
 const [owner, name] = new URL(repository).pathname.slice(1).split('/');
-const site = `https://${owner.toLowerCase()}.github.io/${name}/`;
+const { official: site, mirror } = JSON.parse(read('hosting.json'));
 
 test('workflow guards name the repository the site links to', () => {
   const guards = readdirSync(new URL('../.github/workflows/', import.meta.url)).flatMap((file) =>
@@ -22,21 +22,25 @@ test('workflow guards name the repository the site links to', () => {
   assert.deepEqual([...new Set(guards)], [`${owner}/${name}`]);
 });
 
-test('the default build, its audit and CI use the same Pages address', () => {
+test('the mirror address belongs to the repository', () => {
+  assert.equal(mirror, `https://${owner.toLowerCase()}.github.io/${name}/`);
+});
+
+test('the default build, its audit and CI use the official address', () => {
   assert.deepEqual(all(config, /SITE_URL \|\| '([^']+)'/g), [site]);
   assert.deepEqual(all(read('scripts/audit-seo.mjs'), /DEFAULT_SITE = '([^']+)'/g), [site]);
   assert.deepEqual(all(read('.env.example'), /^SITE_URL=(\S+)/gm), [site]);
   assert.deepEqual(
-    [...new Set(all(read('.github/workflows/ci.yml'), /(https:\/\/[a-z0-9-]+\.github\.io\/\S*)/g))],
+    [...new Set(all(read('.github/workflows/ci.yml'), /(https:\/\/runlumi\.\S*)/g))],
     [site],
   );
 });
 
 test('pilot handouts and instructions send people to the current site', () => {
   // download-sources.test.mjs ties the host PDF to this Markdown. The QR code is
-  // generated from its learner link and shown only on the site it points to.
+  // generated from its learner link. Printed copies name the mirror, which stays online.
   const host = read('public/downloads/bridge-pilot-host.md');
-  assert.deepEqual(all(host, /^Learner page (\S+)$/gm), [`${site}pilot/task/`]);
+  assert.deepEqual(all(host, /^Learner page (\S+)$/gm), [`${mirror}pilot/task/`]);
   assert.deepEqual(all(read('src/pages/pilot/index.astro'), /SITE\.url === '([^']+)'/g), [site]);
   for (const file of [
     'README.md',
@@ -44,10 +48,9 @@ test('pilot handouts and instructions send people to the current site', () => {
     'docs/SEO-GEO.md',
     'docs/VALIDATION.md',
     '.github/ISSUE_TEMPLATE/pilot-report.yml',
-    'public/downloads/bridge-pilot-host.md',
     'public/downloads/bridge-pilot-observation.md',
   ]) {
-    const origins = all(read(file), /(https:\/\/[a-z0-9-]+\.github\.io)/g);
+    const origins = all(read(file), /(https:\/\/(?:[a-z0-9-]+\.github\.io|runlumi\.app))/g);
     assert.ok(origins.length, `${file}: expected a link to the site`);
     assert.deepEqual([...new Set(origins)], [new URL(site).origin], file);
   }

@@ -1,4 +1,4 @@
-const configuredUrl = process.env.SITE_URL || 'https://runlumi.github.io/Bridge/';
+const configuredUrl = process.env.SITE_URL || 'https://runlumi.app/bridge/';
 const parsed = new URL(configuredUrl);
 if (
   !['https:', 'http:'].includes(parsed.protocol) ||
