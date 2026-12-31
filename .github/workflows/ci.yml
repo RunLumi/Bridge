@@ -22,8 +22,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: github-pages
-            site: https://runlumi.github.io/Bridge/
+          - name: official-site
+            site: https://runlumi.app/bridge/
           - name: custom-domain
             site: https://example.test/
           - name: nested-path
@@ -51,7 +51,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Keep the complete offline pilot kit
-        if: matrix.name == 'github-pages'
+        if: matrix.name == 'official-site'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: bridge-offline-pilot-kit
@@ -86,7 +86,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SITE_URL: https://runlumi.github.io/Bridge/
+      SITE_URL: https://runlumi.app/bridge/
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

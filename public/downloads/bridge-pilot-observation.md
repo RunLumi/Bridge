@@ -87,7 +87,7 @@ Human editorial review completed separately? ______
 
 Permission for sharing safe aggregates, separate from observation? ______
 
-Keep this sheet local. Only if safe and approved, manually enter group totals in the public host report at https://runlumi.github.io/Bridge/pilot/#report. Never post this sheet.
+Keep this sheet local. Only if safe and approved, manually enter group totals in the public host report at https://runlumi.app/bridge/pilot/#report. Never post this sheet.
 
 ## Reuse
 

@@ -11,3 +11,8 @@ playwright-report/
 __pycache__/
 *.py[cod]
 offline/
+
+# Generated hosting output
+.hosting/
+.wrangler/
+node_modules/
