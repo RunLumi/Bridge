@@ -54,6 +54,7 @@ test('the Worker serves the build unchanged under the project path', (t) => {
   assert.equal(readFileSync(join(out, 'demo/index.html'), 'utf8'), files['index.html']);
   assert.equal(readFileSync(join(out, '_redirects'), 'utf8'), '/demo /demo/ 301\n');
   assert.match(readFileSync(join(out, '_headers'), 'utf8'), /^\/demo\/\*\n  Cache-Control: .*no-transform$/m);
+  assert.match(readFileSync(join(out, '_headers'), 'utf8'), /^\/demo\/\*\.sha256\n  Content-Type: text\/plain; charset=utf-8$/m);
   assert.match(readFileSync(join(out, 'demo/404.html'), 'utf8'), /noindex/);
 });
 
