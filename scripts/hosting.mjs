@@ -124,8 +124,9 @@ export function packageWorker(build, out, config) {
   }
   // A path without its final slash is the same page, so redirect it permanently.
   writeFileSync(join(out, '_redirects'), `${base.slice(0, -1)} ${base} 301\n`);
+  // Workers sends no Content-Type for .sha256 files, which the deployment audit rejects.
   // no-transform keeps Cloudflare from adding the scripts it injects into the rest of runlumi.app.
-  writeFileSync(join(out, '_headers'), `${base}*\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n\n${base}_astro/*\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n`);
+  writeFileSync(join(out, '_headers'), `${base}*\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n\n${base}_astro/*\n  ! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable\n\n${base}*.sha256\n  Content-Type: text/plain; charset=utf-8\n`);
   return filesIn(site).length;
 }
 
