@@ -268,6 +268,9 @@ export function auditSite({ dist = 'dist', siteUrl = process.env.SITE_URL || DEF
     } else errors.push(`Invalid sitemap document: ${relative(root, file)}`);
   }
   readSitemap(join(root, 'sitemap-index.xml'));
+  const index = join(root, 'sitemap-index.xml'), alias = join(root, 'sitemap.xml');
+  if (!existsSync(alias)) errors.push('Missing sitemap.xml');
+  else if (existsSync(index) && !readFileSync(alias).equals(readFileSync(index))) errors.push('sitemap.xml differs from sitemap-index.xml');
   for (const page of pages.values()) {
     if (!page.noindex && !sitemapUrls.has(page.url)) errors.push(`${page.path}: indexable page missing from sitemap`);
   }

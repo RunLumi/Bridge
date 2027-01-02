@@ -49,7 +49,7 @@ function fixture(t, site = 'https://example.test/Bridge/') {
   png.writeUInt32BE(1200, 16);
   png.writeUInt32BE(630, 20);
   put('og/default.png', png);
-  put('sitemap-index.xml', `<?xml version="1.0"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${new URL('sitemap-0.xml', site)}</loc></sitemap></sitemapindex>`);
+  for (const name of ['sitemap-index.xml', 'sitemap.xml']) put(name, `<?xml version="1.0"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${new URL('sitemap-0.xml', site)}</loc></sitemap></sitemapindex>`);
   put('sitemap-0.xml', `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site}</loc></url><url><loc>${new URL('about/', site)}</loc></url></urlset>`);
   put('robots.txt', `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: ${new URL('sitemap-index.xml', site)}\n`);
   put('rss.xml', `<?xml version="1.0"?><rss version="2.0"><channel><title>Bridge lessons</title><description>${description}</description><link>${site}</link><item><title>Bridge lessons</title><description>${description}</description><link>${site}</link><pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate></item></channel></rss>`);
@@ -131,6 +131,14 @@ test('a public page omitted from the sitemap fails', (t) => {
   const f = fixture(t);
   f.mutate('sitemap-0.xml', (xml) => xml.replace(`<url><loc>${new URL('about/', f.site)}</loc></url>`, ''));
   assert.ok(f.audit().errors.some((error) => error.includes('indexable page missing from sitemap')));
+});
+
+test('sitemap.xml must exist and match the sitemap index', (t) => {
+  const f = fixture(t);
+  f.mutate('sitemap.xml', (xml) => xml.replace('sitemap-0.xml', 'sitemap-1.xml'));
+  assert.ok(f.audit().errors.some((error) => error.includes('sitemap.xml differs')));
+  rmSync(join(f.dir, 'sitemap.xml'));
+  assert.ok(f.audit().errors.some((error) => error.includes('Missing sitemap.xml')));
 });
 
 test('training opt-out is permitted but search crawler blocking fails', (t) => {
